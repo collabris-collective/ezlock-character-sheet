@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saved Characters · Ezlock the Everweaver's Character Sheet</title><meta name="description" content="An editable D&D character sheet."><link rel="stylesheet" href="folio.css"><script src="feature-resources.js" defer></script><script src="page-swipes.js" defer></script><script src="sheet.js" defer></script><script src="token-palette.js" defer></script><script src="token.js" defer></script><script src="feature-skills.js" defer></script><script src="ancestry-info.js" defer></script><script src="equipment-catalog.js" defer></script><script src="feat-details.js" defer></script><script src="advancement.js" defer></script><script src="saved-characters.js" defer></script><script src="transfer.js" defer></script><script src="fullscreen.js" defer></script><script src="page-layout.js" defer></script></head>
+<body data-page="saved-characters">
+<header class="top"><div class="wrap bar"><a href="./" class="brand"><span class="seal" aria-hidden="true">✦</span> Ezlock the Everweaver's Character Sheet</a><span id="save" role="status">Saved on this device</span></div></header>
+<nav class="wrap tabs" aria-label="Folio pages"><a href="./">Home</a><a href="index.html">Character Sheet</a><a href="spellcasting.html">Spellcasting</a><a href="profile.html">Character Profile</a><a href="characters.html" aria-current="page">Saved Characters</a><a href="reference.html">Reference</a></nav>
+<main class="wrap">
+<section class="identity panel identity-with-token">
+<div class="identity-copy"><div class="identity-title"><h1>Saved Characters</h1></div><p id="current-character-name"></p></div>
+<div class="token-editor">
+<div class="token-frame"><img id="token-image" alt="Character token" referrerpolicy="no-referrer" hidden><span id="token-mark" aria-hidden="true">✦</span></div>
+<p id="token-message" role="status">Add an image to the gallery to create a token.</p>
+</div>
+</section>
+<section class="panel saved-characters">
+<p>Characters are saved in this browser on this device.</p>
+<div class="saved-character-actions">
+<button type="button" id="save-cloud-character">Save character</button>
+<button type="button" id="copy-cloud-character" hidden>Save as copy</button>
+<button type="button" id="new-cloud-character">New character</button>
+</div>
+<div class="saved-character-open">
+<label for="cloud-character-list">Characters saved in this browser</label>
+<select id="cloud-character-list"><option value="">Choose a character</option></select>
+<button type="button" id="open-cloud-character" disabled>Open</button>
+<button type="button" id="archive-character" class="quiet" disabled>Archive</button>
+</div>
+<details id="character-archive">
+<summary>Archived Characters</summary>
+<p id="archive-empty">No archived characters in this browser.</p>
+<div class="saved-character-open" id="archive-controls" hidden>
+<label for="archived-character-list">Archived characters</label>
+<select id="archived-character-list"><option value="">Choose a character</option></select>
+<button type="button" id="restore-character" disabled>Restore</button>
+</div>
+</details>
+<p id="cloud-character-status" role="status"></p>
+<details>
+<summary>Open a previous account save</summary>
+<p><a href="/signin-with-chatgpt?return_to=%2Fcharacters.html" target="_top">Sign in with ChatGPT</a> if you previously saved characters to an account.</p>
+<div class="saved-character-open">
+<label for="account-character-list">Previous account saves</label>
+<select id="account-character-list"><option value="">Choose a character</option></select>
+<button type="button" id="open-account-character" disabled>Open</button>
+</div>
+</details>
+</section>
+<section class="panel">
+<h2>Character Transfer</h2>
+<p>Export the current sheet to a file. Import that file on another device or browser to add it to Saved Characters.</p>
+<button type="button" id="export-character">Export current character</button>
+<form id="import-character" class="stack">
+<label for="character-file">Character file</label>
+<input id="character-file" type="file" accept=".json,application/json" required>
+<div><button type="submit">Import character</button></div>
+</form>
+<p id="transfer-status" role="status"></p>
+</section>
+</main>
+<dialog id="stat-assignment" class="panel" aria-labelledby="stat-assignment-title">
+<form id="stat-assignment-form" method="dialog">
+<h2 id="stat-assignment-title">Assign Ability Scores</h2>
+<label for="creation-ancestry">Ancestry</label>
+<select id="creation-ancestry">
+<option value="">Choose an ancestry</option>
+<optgroup label="Core ancestries">
+<option>Dragonborn</option>
+<option>Dwarf (Hill)</option>
+<option>Dwarf (Mountain)</option>
+<option>Elf (High)</option>
+<option>Elf (Wood)</option>
+<option>Elf (Drow)</option>
+<option>Gnome (Forest)</option>
+<option>Gnome (Rock)</option>
+<option>Half-Elf</option>
+<option>Half-Orc</option>
+<option>Halfling (Lightfoot)</option>
+<option>Halfling (Stout)</option>
+<option>Human</option>
+<option>Tiefling</option>
+</optgroup>
+<optgroup label="Additional ancestries">
+<option>Aarakocra</option>
+<option>Aasimar</option>
+<option>Aasimar (Protector)</option>
+<option>Aasimar (Scourge)</option>
+<option>Aasimar (Fallen)</option>
+<option>Bugbear</option>
+<option>Centaur</option>
+<option>Changeling</option>
+<option>Deep Gnome</option>
+<option>Duergar</option>
+<option>Eladrin</option>
+<option>Fairy</option>
+<option>Firbolg</option>
+<option>Genasi (Air)</option>
+<option>Genasi (Earth)</option>
+<option>Genasi (Fire)</option>
+<option>Genasi (Water)</option>
+<option>Githyanki</option>
+<option>Githzerai</option>
+<option>Goblin</option>
+<option>Goliath</option>
+<option>Grung</option>
+<option>Harengon</option>
+<option>Hobgoblin</option>
+<option>Kenku</option>
+<option>Kobold</option>
+<option>Leonin</option>
+<option>Lizardfolk</option>
+<option>Loxodon</option>
+<option>Minotaur</option>
+<option>Orc</option>
+<option>Owlin</option>
+<option>Satyr</option>
+<option>Sea Elf</option>
+<option>Shadar-kai</option>
+<option>Shifter</option>
+<option>Tabaxi</option>
+<option>Tortle</option>
+<option>Triton</option>
+<option>Vedalken</option>
+<option>Warforged</option>
+<option>Yuan-ti</option>
+</optgroup>
+<optgroup label="Lineages">
+<option>Custom Lineage</option>
+<option>Dhampir</option>
+<option>Hexblood</option>
+<option>Reborn</option>
+</optgroup>
+<option value="custom">Custom ancestry…</option>
+</select>
+<p id="ancestry-bonuses" aria-live="polite" hidden></p>
+<label id="creation-wind-caller-label" hidden>Wind Caller spellcasting ability
+<select id="creation-wind-caller" disabled>
+<option value="">Choose an ability</option>
+<option value="INT">Intelligence</option>
+<option value="WIS">Wisdom</option>
+<option value="CHA">Charisma</option>
+</select>
+</label>
+<label id="custom-ancestry-label" hidden>Custom ancestry
+<input id="custom-ancestry" type="text" maxlength="100" disabled>
+</label>
+<label for="creation-class">Starting class</label>
+<select id="creation-class" aria-describedby="creation-class-requirements">
+<option value="">Choose a class</option>
+</select>
+<p id="creation-class-requirements" aria-live="polite" hidden></p>
+<div id="creation-hit-points" hidden>
+<label for="creation-level">Starting level</label>
+<input id="creation-level" type="number" min="1" max="20" step="1" value="1" required disabled>
+<label for="creation-hp-method">Hit points</label>
+<select id="creation-hp-method" aria-describedby="creation-hp-details">
+<option value="max">Maximum HP per level</option>
+<option value="first-max">Maximum HP at 1st level, roll after</option>
+<option value="roll">Roll HP per level</option>
+</select>
+<p id="creation-hp-details" aria-live="polite"></p>
+</div>
+<label for="creation-background">Background</label>
+<select id="creation-background">
+<option value="">Choose a background</option>
+<option value="custom">Custom background…</option>
+</select>
+<label id="custom-background-label" hidden>Custom background
+<input id="custom-background" type="text" maxlength="100" disabled>
+</label>
+<label for="creation-free-feat">Free starting feat (optional)</label>
+<select id="creation-free-feat" aria-describedby="creation-feat-hint">
+<option value="">No free feat for this character</option>
+</select>
+<p id="creation-feat-hint">You can finish any required feat choices on the character sheet.</p>
+<label for="stat-method">Assignment method</label>
+<select id="stat-method" required>
+<option value="">Choose a method</option>
+<option value="standard">Standard Array</option>
+<option value="point">Point Buy (27 points)</option>
+<option value="roll">Rolling (4d6 drop lowest)</option>
+<option value="custom">Custom</option>
+</select>
+<p id="stat-progress" aria-live="polite"></p>
+<button id="roll-stats" type="button" hidden>Roll six scores</button>
+<div id="stat-scores" class="identity-fields"></div>
+<button id="create-with-stats" type="submit" disabled>Create character</button>
+<button id="cancel-stat-assignment" type="button" class="quiet">Cancel</button>
+</form>
+</dialog>
+</body></html>

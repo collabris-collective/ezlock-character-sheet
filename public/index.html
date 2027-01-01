@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ezlock the Everweaver's Character Sheet</title><meta name="description" content="An editable D&D character sheet."><link rel="stylesheet" href="folio.css"><script src="feature-resources.js" defer></script><script src="page-swipes.js" defer></script><script src="sheet.js" defer></script><script src="equipment-catalog.js" defer></script><script src="dice.js" defer></script><script src="spell-damage.js" defer></script><script src="token-palette.js" defer></script><script src="token.js" defer></script><script src="class-progression.js" defer></script><script src="subclasses.js" defer></script><script src="feature-skills.js" defer></script><script src="spell-catalog.js" defer></script><script src="feat-spells.js" defer></script><script src="feat-details.js" defer></script><script src="advancement.js" defer></script><script src="subclass-highlights.js" defer></script><script src="subclass-progression.js" defer></script><script src="reference-spell-links.js" defer></script><script src="subclass-spells.js" defer></script><script src="subclass-tables.js" defer></script><script src="granted-spells.js" defer></script><script src="classes.js" defer></script><script src="ancestry-info.js" defer></script><script src="folio.js" defer></script><script src="wild-shape.js" defer></script><script src="attacks.js" defer></script><script src="background-info.js" defer></script><script src="references.js" defer></script><script src="fullscreen.js" defer></script><script src="page-layout.js" defer></script></head>
+<body data-page="character-sheet">
+<div class="sheet-scroll">
+<header class="top"><div class="wrap bar"><a href="./" class="brand"><span class="seal" aria-hidden="true">✦</span> Ezlock the Everweaver's Character Sheet</a><span id="save" role="status">Saved on this device</span></div></header>
+<nav class="wrap tabs" aria-label="Folio pages"><a href="./">Home</a><a href="index.html" aria-current="page">Character Sheet</a><a href="spellcasting.html">Spellcasting</a><a href="profile.html">Character Profile</a><a href="characters.html">Saved Characters</a><a href="reference.html">Reference</a></nav>
+<main class="wrap">
+<section class="identity panel identity-with-token">
+<div class="identity-copy"><div class="identity-title"><div class="eyebrow">DUNGEONS &amp; DRAGONS</div><h1>Character Sheet</h1></div><div class="identity-fields" id="identity"></div></div>
+<div class="token-editor">
+<div class="token-frame"><img id="token-image" alt="Character token" referrerpolicy="no-referrer" hidden><span id="token-mark" aria-hidden="true">✦</span></div>
+<p id="token-message" role="status">Add an image to the gallery to create a token.</p>
+</div>
+</section>
+<div id="roll-modes" class="roll-modes" role="group" aria-label="Roll mode"></div>
+<div class="dashboard">
+<div class="sheet checks">
+<div class="sheet">
+<section class="panel ability-panel"><h2>Ability Scores</h2><div class="abilities" id="abilities"></div><div class="ability-settings"><button type="button" id="edit-abilities" class="settings-gear" aria-label="Edit ability adjustments" aria-controls="abilities" aria-pressed="false" title="Edit ability adjustments">⚙</button></div></section>
+<section class="panel passive-skills" aria-labelledby="passive-skills-heading">
+<h2 id="passive-skills-heading">Passive Skills</h2>
+<dl id="passive-skill-list"></dl>
+<div id="passive-skill-settings" hidden></div>
+<button type="button" id="edit-passive-skills" class="settings-gear section-footer-gear" aria-label="Edit passive skills" aria-controls="passive-skill-settings" aria-expanded="false" title="Edit passive skills">⚙</button>
+</section>
+</div>
+<div class="sheet"><section class="panel"><h2 id="proficiency-heading">Proficiency Bonus</h2><output id="proficiency" for="level" aria-labelledby="proficiency-heading"></output></section><section class="panel" id="checks">
+<h2>Skills</h2>
+<div id="skill-reference-entries"></div>
+<div id="skill-list"></div>
+<div id="skill-settings" hidden><label>Sort skills <select id="skill-order">
+<option value="alphabetical">Alphabetically</option>
+<option value="ability">By ability</option>
+</select></label></div>
+<button id="edit-skills" type="button" class="settings-gear section-footer-gear" aria-label="Edit skills" title="Edit skills" aria-controls="skill-settings" aria-expanded="false">⚙</button>
+</section></div>
+</div>
+<div class="sheet">
+<section class="panel"><h2 class="icon-heading">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+<path d="M12 2.5 20 5v5.5c0 4.6-3 8.2-8 11-5-2.8-8-6.4-8-11V5zM12 6v11m-4-7h8"/>
+</svg>
+Combat
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 7V5a3 3 0 0 1 6 0v2zM9 5h6M9 9h6l4 1.5 2 6-3 1-2-4v5H8v-5l-2 4-3-1 2-6zM9 18.5l-1 3h3l1-3 1 3h3l-1-3M9 11.5l3 2 3-2"/>
+</svg>
+</h2><div class="combat" id="combat">
+<fieldset class="armor-class"><legend>Armor Class</legend><div id="armor-options"></div></fieldset>
+<fieldset class="combat-resistances"><legend>Resistances</legend>
+<output id="combat-resistance-list" aria-live="polite">None listed</output>
+<details id="combat-resistance-settings"><summary>Add or edit resistances</summary></details>
+</fieldset>
+<fieldset class="concentration" id="concentration-section"><legend>Concentration</legend>
+<div class="concentration-controls">
+<label class="check"><input type="checkbox" id="concentrating"> Concentrating</label>
+<details id="concentration-details"><summary aria-label="Edit concentration spell or effect"><span id="concentration-spell" hidden></span></summary></details>
+</div>
+</fieldset>
+<div class="field initiative-card"><button type="button" id="initiative-roll" aria-label="Roll Initiative">Initiative</button><output id="initiative" for="DEX level initiative-proficient"></output>
+<label class="check initiative-proficiency"><input type="checkbox" id="initiative-proficient"> Proficient in Initiative</label></div>
+</div><div class="vitals" id="vitals"></div>
+<div class="hit-dice"><label for="hit-dice-total">Hit Dice</label><output id="hit-dice-total"></output><div id="hit-dice-controls" hidden><div id="hit-dice-rolls"></div><button id="hit-dice-done" type="button" class="quiet">Done spending Hit Dice</button></div><div id="hit-dice-status" role="status"></div></div></section>
+<section class="panel" id="attacks"><div class="settings-heading"><h2 class="icon-heading">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="m9 14 9-10 3-1-1 3-10 9M7 12l5 5M9 15l-4 4m-2 0 2 2"/>
+</svg>
+Attacks &amp; Spells
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 4c1 4-2 5-2 8 0 1.5 1 2.5 2 2 2-.5 2.5-2.5 2.5-4 2 2 3 4 2 6.5A6 6 0 0 1 8 15c0-3 2-4.5 3-6.5.4 2 .7 2.6 1.5 3M4 14l3-3m-4 8 3-2m0 4 2-2"/>
+</svg>
+</h2>
+</div>
+<div id="nat-20-settings" hidden>
+<div class="roll-modes" role="group" aria-label="Nat 20 damage" aria-describedby="nat-20-description">
+<span>Nat 20</span>
+<button type="button" data-nat-20-mode="normal" aria-pressed="true">Normal criticals</button>
+<button type="button" data-nat-20-mode="brutal" aria-pressed="false">Brutal criticals</button>
+</div>
+<div id="nat-20-description" aria-live="polite">
+<p data-nat-20-description="normal"><strong>Normal criticals.</strong> Roll both sets of damage dice. For example, 1d8 + 3 becomes 2d8 + 3.</p>
+<p data-nat-20-description="brutal" hidden><strong>Brutal criticals.</strong> Take the maximum of the first set of damage dice, then roll the second. Add flat bonuses once. For example, 1d8 + 3 becomes 8 + 1d8 + 3.</p>
+</div>
+<p id="nat-20-status" role="status" hidden></p>
+</div>
+<section id="beast-attacks" aria-labelledby="beast-attacks-heading" hidden>
+<h3 id="beast-attacks-heading"></h3>
+<ul id="beast-attack-list"></ul>
+<details><summary>Add a beast attack</summary>
+<form id="beast-attack-form">
+<label>Attack name<input name="attackName" required></label>
+<label>Attack bonus<input name="bonus" type="number" step="1" required></label>
+<label>Damage and type<input name="damage" placeholder="1d6 + 2 piercing"></label>
+<label>Notes<textarea name="notes" rows="2"></textarea></label>
+<button type="submit">Add attack</button>
+</form>
+</details>
+<p id="beast-attack-status" role="status"></p>
+</section>
+<div id="attack-reference-entries"></div>
+<details id="attack-add"><summary>Add attack or spell</summary>
+<form id="add-weapon" class="stack"><button type="submit">Add weapon attack</button></form>
+<form id="link-spell" class="stack">
+<label for="attack-spell">Spell to link</label><select id="attack-spell"></select>
+<button type="submit">Add spell to attacks</button>
+</form>
+</details>
+<details id="old-attack-notes" hidden><summary>Saved attack and spell notes</summary><p></p><a href="spellcasting.html#casting-notes">Edit notes on Spellcasting</a></details>
+
+<button id="edit-attacks" type="button" class="settings-gear section-footer-gear" aria-label="Edit attacks" aria-pressed="false" aria-controls="attack-reference-entries nat-20-settings" title="Edit attacks">⚙</button>
+</section>
+<section class="panel" id="inventory"><div class="equipment-heading"><h2>Equipment</h2>
+<output id="equipped-weight">Equipped weight 0 lb.</output></div>
+<section class="equipment-attuned" aria-labelledby="equipment-attuned-heading">
+<h3 id="equipment-attuned-heading">Attuned Items</h3>
+<p id="equipment-attuned-count" role="status"></p>
+<ul id="equipment-attuned-list" hidden></ul>
+</section>
+<dialog id="attunement-dialog" class="panel attunement-dialog" aria-labelledby="attunement-dialog-title" aria-describedby="attunement-dialog-message">
+<h3 id="attunement-dialog-title">Replace an attuned item?</h3>
+<p id="attunement-dialog-message"></p>
+<form method="dialog">
+<label for="attunement-replacement">Item to unattune</label>
+<select id="attunement-replacement" required></select>
+<div class="ref-actions">
+<button type="submit" value="cancel" formnovalidate class="quiet">Cancel</button>
+<button type="submit" value="replace">Replace attunement</button>
+</div>
+</form>
+</dialog>
+<div id="equipment-reference-entries"></div>
+<details id="equipment-add"><summary>Add item</summary>
+<form id="equipment-picker">
+<label for="equipment-category">Category</label>
+<select id="equipment-category" required><option value="">Choose a category</option></select>
+<label for="equipment-item">Item</label>
+<select id="equipment-item" required><option value="">Choose an item</option></select>
+<label id="custom-equipment-label" hidden>Custom item name<input id="custom-equipment" disabled required></label>
+<button type="submit">Add to equipment</button>
+</form>
+</details></section>
+</div>
+<aside class="sheet">
+<section class="panel"><div class="settings-heading"><h2>Resources</h2>
+
+</div>
+<fieldset id="bardic-inspiration-resource" class="rest-resource resource-readout" hidden>
+<legend>Bardic Inspiration</legend>
+<div>Inspiration die · <output id="bardic-inspiration-die"></output></div>
+<label>Available<input id="bardic-inspiration-uses" class="resource-uses-left" title="Use + or − to adjust the value."></label>
+<div>Max uses · <output id="bardic-inspiration-maximum"></output><br>Recovers on · <span id="bardic-inspiration-recovery"></span></div>
+</fieldset>
+<fieldset id="sorcery-resource" class="rest-resource resource-readout" hidden>
+<legend>Sorcery Points</legend>
+<label>Available<input id="resource-sorcery-points" title="Use +, −, *, or / to adjust the value."></label>
+<div>Max uses · <output id="resource-sorcery-maximum"></output><br>Recovers on · <span id="sorcery-recovery-display">Long rest</span></div>
+<div id="sorcery-resource-settings" hidden>
+<label>Recovers on<select id="sorcery-recharge"><option value="long">Long rest</option><option value="short">Short or long rest</option></select></label>
+<label>Reset to<select id="sorcery-reset"><option value="max">Max uses</option><option value="zero">0</option></select></label>
+<div id="sorcery-transfer-to"></div>
+</div>
+</fieldset>
+<fieldset id="wild-shape-resource" class="rest-resource resource-readout" hidden>
+<legend>Wild Shape</legend>
+<div id="wild-shape-limits"></div>
+<label id="wild-shape-available">Available<input id="wild-shape-uses" class="resource-uses-left" title="Use + or − to adjust the value."></label>
+<div id="wild-shape-recovery">Max uses · 2<br>Recovers on · Short or long rest</div>
+<div id="wild-shape-unlimited" hidden>Unlimited uses</div>
+</fieldset>
+<fieldset id="infusion-resource" class="rest-resource resource-readout" hidden>
+<legend>Artificer Infusions</legend>
+<div id="infusion-resource-summary"></div>
+<div id="active-infusion-choices"></div>
+<button type="button" id="edit-infusions" class="settings-gear" aria-label="Edit known infusions" title="Edit known infusions" aria-controls="known-infusion-choices" aria-expanded="false">⚙</button>
+<div id="known-infusion-choices" hidden></div>
+<p id="infusion-choice-status" role="status" hidden></p>
+</fieldset>
+<div id="class-feature-resources"></div>
+<p id="resource-transfer-status" class="rest-status" role="status"></p>
+<div id="rest-resource-list"></div><div class="resource-actions">
+<button type="button" id="add-rest-resource" aria-label="Add resource" title="Add resource">+</button>
+<button type="button" id="remove-rest-resource" aria-label="Remove resource" title="Remove resource" aria-controls="remove-resource-form" aria-expanded="false">−</button>
+</div>
+<form id="remove-resource-form" hidden>
+<label for="resource-to-remove">Resource to remove</label>
+<select id="resource-to-remove" required></select>
+<button type="submit">Remove</button>
+<button type="button" id="cancel-remove-resource">Cancel</button>
+</form>
+
+<button type="button" id="edit-rest-resources" class="settings-gear section-footer-gear" aria-label="Edit resources" aria-controls="rest-resource-list sorcery-resource-settings" aria-pressed="false" title="Edit resources">⚙</button>
+</section>
+<section class="panel" id="wild-shape-forms" hidden>
+<div class="settings-heading">
+<h2 id="wild-shape-forms-heading" tabindex="-1">Wild Shape Forms</h2>
+
+</div>
+<div id="active-wild-shape" hidden></div>
+<div id="wild-shape-options">
+<p>Choose from beasts your druid has seen.</p>
+<details><summary>Eligible beasts</summary><ul id="wild-shape-beasts"></ul></details>
+<ul id="custom-wild-shape-list" aria-label="Custom Wild Shape forms" hidden></ul>
+<details><summary>Add custom form</summary>
+<form id="custom-wild-shape-form">
+<label>Name<input name="formName" maxlength="100" required></label>
+<label>Challenge rating<select name="cr" required></select></label>
+<label class="check"><input type="checkbox" name="swim"> Swimming speed</label>
+<label class="check"><input type="checkbox" name="fly"> Flying speed</label>
+<label>Armor Class<input type="number" name="ac" min="0" step="1"></label>
+<label>Hit Points<input type="number" name="hp" min="1" step="1"></label>
+<label>Speed (ft.)<input name="speed" placeholder="30, climb 20"></label>
+<label>Strength<input type="number" name="STR" min="1" max="30" step="1"></label>
+<label>Dexterity<input type="number" name="DEX" min="1" max="30" step="1"></label>
+<label>Constitution<input type="number" name="CON" min="1" max="30" step="1"></label>
+<label>Notes<textarea name="notes" rows="3"></textarea></label>
+<button type="submit">Add form</button>
+</form>
+</details>
+</div>
+<p id="wild-shape-form-status" role="status"></p>
+
+<button type="button" id="wild-shape-options-toggle" class="settings-gear section-footer-gear" aria-label="Wild Shape form options" title="Wild Shape form options" aria-controls="wild-shape-options" aria-expanded="false" hidden>⚙</button>
+</section>
+<section class="panel" id="features">
+<div class="settings-heading"><h2>Features and Abilities</h2></div>
+<details id="ancestry-features" class="feature-entry" hidden>
+<summary id="ancestry-features-heading">Ancestry</summary>
+<div id="ancestry-traits" class="identity-feature-rules" hidden></div>
+<div id="ancestry-description" class="identity-feature-rules" hidden></div>
+<form id="ancestry-editor" class="feature-edit-controls">
+<label for="ancestry-editor-name">Ancestry name</label><input id="ancestry-editor-name" type="text">
+<label for="ancestry-editor-notes">Ancestry details</label><textarea id="ancestry-editor-notes" rows="4"></textarea>
+<button type="submit">Save ancestry</button><button type="button" class="quiet" id="cancel-ancestry">Cancel</button>
+</form>
+<div id="ancestry-feature-entries"></div>
+</details>
+<details id="background-features" class="feature-entry" hidden>
+<summary id="background-features-heading">Background</summary>
+<div id="background-traits" class="identity-feature-rules" hidden></div>
+<div id="background-description" class="identity-feature-rules" hidden></div>
+<form id="background-editor" class="feature-edit-controls">
+<label for="background-editor-name">Background name</label><input id="background-editor-name" type="text">
+<label for="background-editor-notes">Background details</label><textarea id="background-editor-notes" rows="4"></textarea>
+<button type="submit">Save background</button><button type="button" class="quiet" id="cancel-background">Cancel</button>
+</form>
+<div id="background-feature-entries"></div>
+</details>
+<div id="class-feature-entries"></div>
+<details id="artificer-reference" class="feature-entry" hidden>
+<summary>Artificer Class Reference</summary>
+<p id="artificer-progression"></p>
+<p>Multiclassing into or out of Artificer requires Intelligence 13. Hit Die: d8. Starting HP: 8 + CON modifier. Later levels: 1d8 (or 5) + CON modifier.</p>
+<p><strong>Proficiencies.</strong> Light and medium armor, shields, simple weapons, thieves’ tools, tinker’s tools, and one artisan’s tool. Saving throws: CON and INT. Choose two skills from Arcana, History, Investigation, Medicine, Nature, Perception, and Sleight of Hand.</p>
+<p><strong>Starting equipment.</strong> Two simple weapons, light crossbow and 20 bolts, studded leather or scale mail, thieves’ tools, and a dungeoneer’s pack. Alternatively, start with 5d4 × 10 gp.</p>
+<p><strong>Spellcasting.</strong> INT sets your attack bonus and save DC. Prepare INT modifier + half your Artificer level (round down, minimum one). A proficient tool or infused item serves as your focus. Prepared ritual spells can be cast as rituals. A long rest restores spell slots and lets you change your prepared list.</p>
+<dl>
+<dt>1 · Magical Tinkering</dt><dd>Touch a Tiny nonmagical object to give it light, a recorded message, an odor or sound, or a static visual effect. Maintain up to your INT modifier (minimum one).</dd>
+<dt>2 · Infuse Item</dt><dd>Apply known infusions to eligible nonmagical items after a long rest, up to your infused-item limit. Each infusion can be active on only one item.</dd>
+<dt>3 · Artificer Specialist and The Right Tool for the Job</dt><dd>Choose Alchemist, Armorer, Artillerist, or Battle Smith. Specialist features arrive at levels 5, 9, and 15. With an hour of work and the required tools, create a set of artisan’s tools.</dd>
+<dt>4, 8, 12, 16, 19 · Ability Score Improvement</dt><dd>Increase one score by 2 or two scores by 1, up to 20.</dd>
+<dt>6 · Tool Expertise</dt><dd>Double your proficiency bonus for checks using a tool you’re proficient with.</dd>
+<dt>7 · Flash of Genius</dt><dd>Use your reaction to add your INT modifier to an ability check or save for yourself or a creature you can see within 30 feet. Uses equal your INT modifier (minimum one) per long rest.</dd>
+<dt>10 · Magic Item Adept</dt><dd>Attune to four items. Common and uncommon magic items take one-quarter the normal crafting time and half the usual gold.</dd>
+<dt>11 · Spell-Storing Item</dt><dd>After a long rest, store a 1st- or 2nd-level Artificer spell with a casting time of one action in an eligible object. Uses equal twice your INT modifier (minimum two). The wielder supplies concentration when required.</dd>
+<dt>14 · Magic Item Savant</dt><dd>Attune to five items and ignore class, race, spell, and level requirements for attuning to or using magic items.</dd>
+<dt>18 · Magic Item Master</dt><dd>Attune to six items.</dd>
+<dt>20 · Soul of Artifice</dt><dd>Gain +1 to saves per attuned item. When reduced to 0 HP without dying outright, you can use your reaction to end an infusion and drop to 1 HP instead.</dd>
+</dl>
+<details id="artificer-infusion-reference" class="feature-entry"><summary>Artificer Infusions</summary>
+<details class="feature-entry"><summary>Arcane Propulsion Armor</summary><p><strong>14th level · Suit of armor · Requires attunement</strong></p><p>Walking speed increases by 5 ft. Each gauntlet is a proficient magic melee weapon while that hand is empty. It deals 1d8 force damage, has thrown range 20/60 ft., and immediately returns and reattaches. The armor cannot be removed against your will and functionally replaces missing limbs.</p>
+</details>
+<details class="feature-entry"><summary>Armor of Magical Strength</summary><p><strong>Suit of armor · Requires attunement</strong></p><p>6 charges. Spend one to add your INT modifier to a Strength check or save, or spend one as a reaction to avoid being knocked prone. Regains 1d6 spent charges at dawn.</p>
+</details>
+<details class="feature-entry"><summary>Armor of Tools (UA)</summary><p><strong>Suit of armor</strong></p><p>As an action, integrate one set of artisan’s or thieves’ tools for up to 8 hours. Remove it as an action. Add your INT modifier to checks with the integrated tool, which requires a free hand.</p>
+</details>
+<details class="feature-entry"><summary>Boots of the Winding Path</summary><p><strong>6th level · Boots · Requires attunement</strong></p><p>As a bonus action, teleport up to 15 ft. to an empty visible space you already occupied this turn.</p>
+</details>
+<details class="feature-entry"><summary>Enhanced Arcane Focus</summary><p><strong>Rod, staff, or wand · Requires attunement</strong></p><p>While holding the focus, gain +1 to spell attack rolls and ignore half cover for those attacks. The bonus becomes +2 at Artificer level 10.</p>
+</details>
+<details class="feature-entry"><summary>Enhanced Defense</summary><p><strong>Suit of armor or shield</strong></p><p>Gain +1 AC while wearing the armor or wielding the shield. The bonus becomes +2 at Artificer level 10.</p>
+</details>
+<details class="feature-entry"><summary>Enhanced Weapon</summary><p><strong>Simple or martial weapon</strong></p><p>Gain +1 to this weapon’s attack and damage rolls. The bonus becomes +2 at Artificer level 10.</p>
+</details>
+<details class="feature-entry"><summary>Helm of Awareness</summary><p><strong>10th level · Helmet · Requires attunement</strong></p><p>While wearing the helmet, gain advantage on initiative rolls. You cannot be surprised unless incapacitated.</p>
+</details>
+<details class="feature-entry"><summary>Homunculus Servant</summary><p><strong>Gem or crystal worth at least 100 gp</strong></p><p>The infused gem becomes the heart of a friendly construct that obeys you. It acts immediately after you on your initiative. It can move and react independently and defaults to Dodge unless commanded as a bonus action. If you are incapacitated, it can choose any action. Mending restores 2d6 HP. If either of you dies, it vanishes and leaves its heart.</p>
+<h4>Homunculus Servant Stat Block</h4>
+<p>Tiny construct · AC 13 (natural armor) · HP 1 + your INT modifier + Artificer level · 1d4 Hit Die per Artificer level · Speed 20 ft., fly 30 ft.</p>
+<p>STR 4 (−3), DEX 15 (+2), CON 12 (+1), INT 10 (+0), WIS 10 (+0), CHA 7 (−2).</p>
+<p>Uses your proficiency bonus (PB). DEX save +2 + PB. Perception +2 × PB. Stealth +2 + PB. Poison damage immunity. Immune to exhaustion and poisoned. Darkvision 60 ft. Passive Perception 10 + 2 × PB. Understands your languages.</p>
+<p><strong>Evasion.</strong> On a Dexterity save for half damage, take zero on success and half on failure. Unavailable while incapacitated.</p>
+<p><strong>Force Strike.</strong> Ranged weapon attack using your spell attack modifier, range 30 ft., one visible target. Hit deals 1d4 + PB force damage.</p>
+<p><strong>Channel Magic.</strong> As a reaction, the homunculus can deliver your touch spell while within 120 ft. of you.</p>
+</details>
+<details class="feature-entry"><summary>Mind Sharpener</summary><p><strong>Suit of armor or robes</strong></p><p>4 charges. When you fail a Constitution save to maintain concentration, spend one charge as a reaction to succeed instead. Regains 1d4 spent charges at dawn.</p>
+</details>
+<details class="feature-entry"><summary>Radiant Weapon</summary><p><strong>6th level · Simple or martial weapon · Requires attunement</strong></p><p>+1 to attack and damage rolls. While holding it, use a bonus action to turn on or off bright light for 30 ft. and dim light for another 30 ft. 4 charges. When hit, use a reaction and spend one charge to blind the attacker through the end of its next turn unless it passes a Constitution save against your spell save DC. Regains 1d4 spent charges at dawn.</p>
+</details>
+<details class="feature-entry"><summary>Repeating Shot</summary><p><strong>Simple or martial weapon with ammunition property · Requires attunement</strong></p><p>+1 to ranged attack and damage rolls with this weapon. Ignores loading. If unloaded, the weapon creates its own magical ammunition, which vanishes after it hits or misses.</p>
+</details>
+<details class="feature-entry"><summary>Replicate Magic Item</summary><p><strong>Level and attunement depend on the item</strong></p><p>Learn this infusion separately for each item you choose. Use the lists below or choose a common magic item other than a potion or scroll, including eligible common items from Xanathar’s Guide to Everything.</p>
+<h4>Artificer Level 2</h4>
+<p><strong>No attunement</strong> · Alchemy Jug, Bag of Holding, Cap of Water Breathing, Goggles of Night, Rope of Climbing, Sending Stones, Wand of Magic Detection, Wand of Secrets</p>
+<h4>Artificer Level 6</h4>
+<p><strong>No attunement</strong> · Boots of Elvenkind, Cloak of the Manta Ray, Gloves of Thievery, Lantern of Revealing, Pipes of Haunting, Ring of Water Walking</p>
+<p><strong>Requires attunement</strong> · Cloak of Elvenkind, Eyes of Charming</p>
+<h4>Artificer Level 10</h4>
+<p><strong>No attunement</strong> · Quiver of Ehlonna</p>
+<p><strong>Requires attunement</strong> · Boots of Striding and Springing, Boots of the Winterlands, Bracers of Archery, Brooch of Shielding, Cloak of Protection, Eyes of the Eagle, Gauntlets of Ogre Power, Gloves of Missile Snaring, Gloves of Swimming and Climbing, Hat of Disguise, Headband of Intellect, Helm of Telepathy, Medallion of Thoughts, Necklace of Adaptation, Periapt of Wound Closure, Pipes of the Sewers, Ring of Jumping, Ring of Mind Shielding, Slippers of Spider Climbing, Ventilating Lungs (Eberron), Winged Boots</p>
+<h4>Artificer Level 14</h4>
+<p><strong>No attunement</strong> · Dimensional Shackles, Horn of Blasting</p>
+<p><strong>Requires attunement</strong> · Amulet of Health, Arcane Propulsion Arm (Eberron), Belt of Hill Giant Strength, Boots of Levitation, Boots of Speed, Bracers of Defense, Cloak of the Bat, Gem of Seeing, Ring of Free Action, Ring of Protection, Ring of the Ram</p>
+</details>
+<details class="feature-entry"><summary>Repulsion Shield</summary><p><strong>6th level · Shield · Requires attunement</strong></p><p>+1 AC while wielding the shield. 4 charges. After a melee hit against you, spend a charge as a reaction to push the attacker up to 15 ft. away. Regains 1d4 spent charges at dawn.</p>
+</details>
+<details class="feature-entry"><summary>Resistant Armor</summary><p><strong>6th level · Suit of armor · Requires attunement</strong></p><p>Choose one resistance at infusion: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, or thunder. Gain that resistance while wearing the armor.</p>
+</details>
+<details class="feature-entry"><summary>Returning Weapon</summary><p><strong>Simple or martial weapon with thrown property</strong></p><p>+1 to this weapon’s attack and damage rolls. It returns to your hand immediately after you use it to make a ranged attack.</p>
+</details>
+<details class="feature-entry"><summary>Spell-Refueling Ring</summary><p><strong>6th level · Ring · Requires attunement</strong></p><p>While wearing the ring, use an action to recover one spent spell slot of 3rd level or lower. Usable once until the next dawn.</p>
+</details>
+</details>
+</details>
+<div id="feature-entries"></div>
+<button id="edit-features" type="button" class="settings-gear section-footer-gear" aria-label="Edit features and abilities" aria-pressed="false" title="Edit features and abilities">⚙</button>
+</section>
+</aside>
+</div>
+<details id="paste" class="panel references"><summary>Text References</summary>
+<form id="manual">
+<label for="pasted">Reference text</label><textarea id="pasted" rows="5" required></textarea>
+<label for="text-source">Source URL (optional)</label><input id="text-source" type="url" placeholder="https://…">
+<button>Add text reference</button>
+</form>
+<p id="text-message" role="status"></p>
+<div id="text-references"></div></details>
+</main>
+</div>
+<aside class="dice-roll" id="dice-window" aria-labelledby="dice-heading" hidden>
+  <div class="dice-roll-header">
+    <h2 id="dice-heading">Dice Roll</h2>
+    <button type="button" id="dice-close" aria-label="Close dice roll window">×</button>
+  </div>
+  <div id="dice-history" role="log" aria-label="Last 10 rolls" tabindex="0"></div>
+  <p id="dice-message" role="status"></p>
+  <div id="dice-damage-actions"></div>
+</aside>
+</body></html>

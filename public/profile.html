@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Profile · Ezlock the Everweaver's Character Sheet</title><meta name="description" content="An editable D&D character sheet."><link rel="stylesheet" href="folio.css"><script src="feature-resources.js" defer></script><script src="page-swipes.js" defer></script><script src="sheet.js" defer></script><script src="equipment-catalog.js" defer></script><script src="token-palette.js" defer></script><script src="token.js" defer></script><script src="profile.js" defer></script><script src="references.js" defer></script><script src="fullscreen.js" defer></script><script src="page-layout.js" defer></script></head>
+<body data-page="profile">
+<header class="top"><div class="wrap bar"><a href="./" class="brand"><span class="seal" aria-hidden="true">✦</span> Ezlock the Everweaver's Character Sheet</a><span id="save" role="status">Saved on this device</span></div></header>
+<nav class="wrap tabs" aria-label="Folio pages"><a href="./">Home</a><a href="index.html">Character Sheet</a><a href="spellcasting.html">Spellcasting</a><a href="profile.html" aria-current="page">Character Profile</a><a href="characters.html">Saved Characters</a><a href="reference.html">Reference</a></nav>
+<main class="wrap">
+<section class="identity panel identity-with-token">
+<div class="identity-copy"><div class="identity-title"><div id="character-heading" class="eyebrow">DUNGEONS &amp; DRAGONS</div><h1>Character Profile</h1></div></div>
+<div class="token-editor">
+<div class="token-frame"><img id="token-image" alt="Character token" referrerpolicy="no-referrer" hidden><span id="token-mark" aria-hidden="true">✦</span></div>
+<p id="token-message" role="status">Add an image to the gallery to create a token.</p>
+<details id="token-settings">
+<summary>Token adjustments &amp; colors</summary>
+<div class="token-settings-body">
+<label for="token-source">Gallery image</label><select id="token-source"></select>
+<fieldset class="token-palette"><legend>Color palette</legend>
+<div id="preset-palette-swatches" class="palette-choices" role="group" aria-label="Preset palettes"></div>
+<div id="token-palette-swatches" class="palette-choices"></div>
+<div class="palette-choices">
+<button type="button" class="quiet" data-palette="auto">Automatic</button>
+<button type="button" class="quiet" data-palette="default">Folio default</button>
+</div>
+<div class="palette-hues">
+<div class="palette-spectrum" aria-hidden="true">
+<div class="palette-spectrum-track"><span id="palette-primary-marker">P</span></div>
+<div class="palette-spectrum-track"><span id="palette-secondary-marker">S</span></div>
+</div>
+<label for="palette-primary">Primary color <output id="palette-primary-preview" for="palette-primary"></output></label>
+<input id="palette-primary" type="range" min="0" max="359">
+<label for="palette-secondary">Secondary color <output id="palette-secondary-preview" for="palette-secondary"></output></label>
+<input id="palette-secondary" type="range" min="0" max="359">
+</div></fieldset>
+<div id="token-framing" hidden><div class="token-sliders">
+<label for="token-zoom">Zoom <output id="token-zoom-value" for="token-zoom"></output></label><input id="token-zoom" type="range" min="100" max="400" value="100">
+<label for="token-x">Horizontal position</label><input id="token-x" type="range" min="-100" max="100" value="0">
+<label for="token-y">Vertical position</label><input id="token-y" type="range" min="-100" max="100" value="0">
+</div>
+<button type="button" class="quiet" id="token-reset">Reset framing</button></div>
+</div>
+</details>
+<button type="button" id="token-download" hidden>Download PNG</button>
+<p id="token-download-status" role="status"></p>
+</div>
+</section>
+<div id="roll-modes" class="roll-modes" role="group" aria-label="Roll mode"></div>
+<div class="columns"><div class="sheet">
+<section class="panel"><h2>Personality &amp; Backstory</h2><div class="record" id="personality"></div>
+<button type="button" class="quiet identity-edit" id="edit-personality" aria-controls="personality" aria-expanded="false" aria-label="Edit personality and backstory" title="Edit personality and backstory">⚙︎</button></section></div>
+<aside class="sheet">
+<section class="panel"><h2>Character Images</h2>
+<p id="gallery-empty">No character images yet.</p>
+<div id="gallery-picker" hidden><label for="gallery-image">Display image</label><select id="gallery-image" aria-controls="gallery"></select></div>
+<div id="gallery"></div>
+</section>
+<section class="panel"><h2>Add an Image</h2>
+<form id="image-link" class="stack"><label for="image-url">Image URL</label><input id="image-url" type="url" required placeholder="https://…"><button>Add linked image</button></form>
+<div class="upload"><label for="image-file">Or upload an image (up to 25 MB)</label><input id="image-file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+<p id="image-status" role="status"></p>
+</section>
+</aside></div><details id="paste" class="panel references"><summary>Text References</summary>
+<form id="manual">
+<label for="pasted">Reference text</label><textarea id="pasted" rows="5" required></textarea>
+<label for="text-source">Source URL (optional)</label><input id="text-source" type="url" placeholder="https://…">
+<button>Add text reference</button>
+</form>
+<p id="text-message" role="status"></p>
+<div id="text-references"></div></details>
+</main></body></html>
