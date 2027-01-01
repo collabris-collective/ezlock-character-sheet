@@ -1,0 +1,160 @@
+.spellbook-home {
+  --book-gold: var(--gold);
+  min-height: 100vh;
+  background: var(--page);
+}
+.book-home { width: 100%; min-height: 100dvh; padding: 0; }
+.home-book { position: relative; width: 100%; perspective: 100rem; }
+.book-contents:not([hidden]) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: clamp(.5rem, 2vw, 1.5rem);
+}
+.book-page {
+  position: relative;
+  flex: 1;
+  border-left: 4px solid var(--warm-line);
+  box-shadow: inset 0 0 0 3px var(--inset), 0 .24rem 0 var(--line), 0 .65rem 1.5rem #0004;
+}
+.book-leaf { min-width: 0; padding: clamp(1.35rem, 5vw, 4rem); }
+.book-page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.book-index h2 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+.book-index ol { margin: .75rem 0 1.5rem; padding-inline-start: 1.5rem; }
+.book-index li { padding-block: .55rem; border-bottom: 1px solid var(--line); }
+.book-index li a { display: block; color: var(--gold); }
+.book-create {
+  padding: .55rem .8rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 5px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.book-tabs { padding: 0 .35rem .55rem; }
+.book-cover {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  color: var(--book-gold);
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--title-wash), var(--page) 82%);
+  transform-origin: left center;
+}
+.book-cover:not([hidden]) {
+  display: grid;
+  place-items: center;
+}
+.book-cover-face {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 75vh);
+  width: min(100%, 75dvh);
+  aspect-ratio: 3 / 4;
+}
+.book-cover-art { display: block; width: 100%; height: auto; }
+.book-cover-lettering {
+  position: absolute;
+  inset: 67% 10% 5%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 1cqw;
+}
+.book-cover h1 {
+  --leather-light: color-mix(in srgb, var(--book-gold) 48%, #45271e);
+  --leather-shadow: color-mix(in srgb, var(--book-gold) 18%, #24110d);
+  margin: 0;
+  color: var(--leather-light);
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.book-cover h1 span { display: block; font-size: .44em; letter-spacing: .18em; }
+@supports (background-clip: text) {
+  .book-cover h1 {
+    background: url(ezlock-cover.webp) center 86% / 120% auto;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 -1px 0 var(--leather-light))
+      drop-shadow(1px 1px 0 var(--leather-shadow))
+      drop-shadow(1px 2px 2px #120805cf);
+  }
+}
+@media (forced-colors: active) {
+  .book-cover h1 { background: none; color: CanvasText; filter: none; }
+}
+.book-cover button {
+  min-height: 44px;
+  padding: .25em 1em;
+  border: 1px solid color-mix(in srgb, var(--book-gold) 58%, transparent);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #0001, #0005);
+  box-shadow: inset 0 1px #0009, inset 0 -1px #fff2, 0 1px #0009;
+  color: var(--book-gold);
+  font: 700 clamp(.72rem, 3.1cqw, 1.4rem) Georgia, serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #170906;
+}
+.book-cover button:hover {
+  background: color-mix(in srgb, var(--book-gold) 15%, transparent);
+}
+.home-book :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.home-book.is-opening .book-contents { animation: book-reveal .58s ease-out both; }
+.home-book.is-opening .book-cover { position: absolute; inset: 0 0 auto; animation: cover-turn .58s ease-in-out both; pointer-events: none; }
+.home-book.is-closing .book-cover {
+  position: absolute;
+  inset: 0 0 auto;
+  animation: cover-turn .58s ease-in-out reverse both;
+  pointer-events: none;
+}
+.book-turn {
+  position: absolute;
+  z-index: 2;
+  inset: .1rem .08rem;
+  display: grid;
+  align-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--gold);
+  background: linear-gradient(100deg, var(--inset), var(--panel) 30%, var(--title-wash));
+  border: 1px solid var(--line);
+  transform-origin: left;
+  pointer-events: none;
+  font: 700 clamp(1.35rem, 4vw, 2.35rem) 'Playfair Display', Georgia, serif;
+  animation: page-turn .45s ease-in-out both;
+}
+@keyframes cover-turn {
+  0% { transform: rotateY(0); opacity: 1; }
+  75% { opacity: .85; }
+  100% { transform: rotateY(-112deg); opacity: 0; }
+}
+@keyframes book-reveal {
+  from { opacity: .2; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes page-turn {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(-105deg); opacity: .2; }
+}
+@media (max-width: 620px) {
+
+  .book-index { padding: 1.25rem 1.3rem .75rem; }
+  .book-tabs a { font-size: .81rem; padding: .42rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-book.is-opening :is(.book-cover, .book-contents), .home-book.is-closing .book-cover, .book-turn { animation: none; }
+}
+
+:root[data-token-theme] .book-cover-art {
+  filter: sepia(1) hue-rotate(calc((var(--token-hue) - 35) * 1deg)) saturate(1.3);
+}

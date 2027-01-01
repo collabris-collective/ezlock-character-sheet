@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spellcasting · Ezlock the Everweaver's Character Sheet</title><meta name="description" content="An editable D&D character sheet."><link rel="stylesheet" href="folio.css"><script src="feature-resources.js" defer></script><script src="page-swipes.js" defer></script><script src="sheet.js" defer></script><script src="equipment-catalog.js" defer></script><script src="dice.js" defer></script><script src="spell-damage.js" defer></script><script src="token-palette.js" defer></script><script src="token.js" defer></script><script src="spell-catalog.js" defer></script><script src="subclasses.js" defer></script><script src="subclass-spells.js" defer></script><script src="subclass-tables.js" defer></script><script src="granted-spells.js" defer></script><script src="spellcasting.js" defer></script><script src="references.js" defer></script><script src="fullscreen.js" defer></script><script src="page-layout.js" defer></script></head>
+<body data-page="spellcasting">
+<div class="sheet-scroll">
+<header class="top"><div class="wrap bar"><a href="./" class="brand"><span class="seal" aria-hidden="true">✦</span> Ezlock the Everweaver's Character Sheet</a><span id="save" role="status">Saved on this device</span></div></header>
+<nav class="wrap tabs" aria-label="Folio pages"><a href="./">Home</a><a href="index.html">Character Sheet</a><a href="spellcasting.html" aria-current="page">Spellcasting</a><a href="profile.html">Character Profile</a><a href="characters.html">Saved Characters</a><a href="reference.html">Reference</a></nav>
+<main class="wrap">
+<section class="identity panel identity-with-token">
+<div class="identity-copy"><div class="identity-title"><div id="character-heading" class="eyebrow">DUNGEONS &amp; DRAGONS</div><h1>Spellcasting</h1></div>
+<section class="header-casting-stats"><div class="settings-heading"><h2>Casting Stats</h2>
+
+</div><div id="casting" class="casting">
+<div class="field" id="casting-ability-readout"><span>Spellcasting Ability</span><output class="casting-dc" id="casting-ability-name" for="castingAbility"></output></div>
+<div class="field" id="casting-ability-editor" hidden><label for="castingAbility">Fallback spellcasting ability</label><select id="castingAbility">
+<option value="">Choose an ability</option>
+<option value="STR" data-ability="STR">Strength</option>
+<option value="DEX" data-ability="DEX">Dexterity</option>
+<option value="CON" data-ability="CON">Constitution</option>
+<option value="INT" data-ability="INT">Intelligence</option>
+<option value="WIS" data-ability="WIS">Wisdom</option>
+<option value="CHA" data-ability="CHA">Charisma</option>
+</select></div>
+<div class="field"><label for="spellDc">Spell Save DC</label><output class="casting-dc" id="spellDc" for="castingAbility spellDcItemBonus"></output></div>
+<div class="field"><label for="spellAttack">Spell Attack Bonus</label><output class="casting-dc" id="spellAttack" for="castingAbility spellAttackItemBonus"></output></div>
+</div>
+<div class="casting" id="class-spells-known"></div>
+<section id="metamagic" hidden aria-labelledby="metamagic-heading">
+<h3 id="metamagic-heading">Metamagic <span id="metamagic-count"></span></h3>
+<p id="metamagic-readout"></p>
+<div id="metamagic-choices" class="casting" hidden></div>
+</section>
+<details id="magic-bonuses" class="magic-bonuses" hidden><summary>Magic Bonuses</summary><div id="spell-item-bonuses" class="casting"></div></details>
+
+<button type="button" id="edit-casting-stats" class="settings-gear section-footer-gear" aria-label="Edit casting stats" aria-controls="casting-ability-editor metamagic-choices magic-bonuses" aria-pressed="false" title="Edit casting stats">⚙</button>
+</section>
+</div>
+<div class="token-editor">
+<div class="token-frame"><img id="token-image" alt="Character token" referrerpolicy="no-referrer" hidden><span id="token-mark" aria-hidden="true">✦</span></div>
+<p id="token-message" role="status">Add an image to the gallery to create a token.</p>
+</div>
+</section>
+<div id="roll-modes" class="roll-modes" role="group" aria-label="Roll mode"></div>
+<div class="sheet">
+<div class="columns spellcasting-columns">
+<div class="sheet active-spell-panels">
+<section id="sorcery-resource" class="panel resource-readout" hidden>
+<h2>Sorcery Points</h2>
+<label>Available<input id="resource-sorcery-points" title="Use +, −, *, or / to adjust the value."></label>
+<div>Max uses · <output id="resource-sorcery-maximum"></output><br>Recovers on · <span id="sorcery-recovery-display">Long rest</span></div>
+</section>
+<section class="panel active-spells-panel"><h2>Active Spells</h2><div id="active-spells" tabindex="-1"></div><p id="active-spells-status" class="sr-only" role="status"></p></section>
+</div>
+<div class="sheet spell-slot-panels">
+<section class="panel"><h2>Spell Slots</h2><div id="slots" class="slot-levels" role="group" aria-label="Spell slots by level"></div><p id="no-regular-spell-slots" hidden>No regular spell slots.</p>
+<details id="sorcery-conversion" hidden><summary>Convert Spell Slots</summary>
+<p>Sorcery Points <output id="conversion-points"></output></p>
+<form id="sorcery-conversion-form">
+<label>Direction<select id="conversion-direction"><option value="to-points">Slot to Sorcery Points</option><option value="to-slot">Sorcery Points to slot</option></select></label>
+<label>Slot level<select id="conversion-level"></select></label>
+<button type="submit">Convert</button>
+<p id="conversion-status" role="status"></p>
+</form></details></section><section class="panel" id="pact-magic" hidden><h2>Pact Magic</h2><table class="slots"><thead><tr><th scope="col">Level</th><th scope="col">Available</th><th scope="col">Maximum</th></tr></thead><tbody id="pact-slots"></tbody></table></section>
+</div>
+</div>
+<section class="panel"><h2>Spells</h2>
+<div class="spell-filter-toolbar">
+<details class="feature-entry" id="spell-filters">
+<summary>Spell Filters</summary>
+<div class="spell-filter-fields" role="group" aria-label="Spell filters">
+<label>Casting time<select id="spell-filter-time">
+<option value="">Any casting time</option>
+<option value="action">Action</option>
+<option value="bonus">Bonus action</option>
+<option value="reaction">Reaction</option>
+<option value="longer">1 minute or longer</option>
+<option value="other">Other or unspecified</option>
+</select></label>
+<label>Concentration<select id="spell-filter-concentration">
+<option value="">Any concentration</option>
+<option value="yes">Requires concentration</option>
+<option value="no">No concentration</option>
+</select></label>
+</div>
+</details>
+<details class="feature-entry">
+<summary>Spell Level Visibility</summary>
+<div class="spell-level-visibility">
+<button type="button" id="expand-spell-levels" aria-controls="spellbook">Expand all</button>
+<button type="button" id="collapse-spell-levels" aria-controls="spellbook">Collapse all</button>
+</div>
+</details>
+</div>
+<p id="spell-filter-empty" role="status" hidden>No spells match these filters.</p>
+<label id="spell-columns-setting" class="field" hidden>Spell columns
+<select id="spell-columns"><option value="1">1 column</option><option value="2">2 columns</option><option value="3">3 columns</option></select>
+</label>
+<div id="spell-grant-choices"></div><div id="spellbook"></div><button id="add-spell" type="button" aria-controls="spell-picker" aria-expanded="false">Add spell</button>
+<div id="spell-picker" hidden>
+<form id="add-catalog-spell">
+<label>Class <select id="spell-picker-class"></select></label>
+<label>Other class <select id="spell-picker-other-class"></select></label>
+<label id="spell-picker-subclass-label" hidden>Subclass <select id="spell-picker-subclass"></select></label>
+<label id="spell-picker-source-label" hidden>Spell Source <input id="spell-picker-source" placeholder="e.g. Magic Initiate or a magic item" disabled></label>
+<label>Spell level <select id="spell-picker-level" required></select></label>
+<div class="spell-option-picker">
+<div id="spell-picker-label">Available spells</div>
+<button id="spell-picker-spell" type="button" aria-expanded="false" aria-controls="spell-picker-options" aria-labelledby="spell-picker-label spell-picker-spell">Choose a level first</button>
+<div id="spell-picker-options" class="spell-option-grid" hidden>
+<div id="spell-picker-option-list" class="spell-option-list" role="group" aria-label="Available spells"></div>
+<div id="spell-picker-preview" class="panel spell-option-preview" aria-live="polite"></div>
+</div></div>
+<button type="submit">Add selected spell</button>
+<button type="button" id="add-custom-spell">Add custom spell</button>
+<p id="spell-picker-status" role="status"></p>
+<small>Catalog based on the <a href="https://dnd.wizards.com/resources/systems-reference-document" target="_blank" rel="noopener noreferrer">2014 SRD</a>. Use Other class to browse spells granted by feats or items. Add a custom spell for anything outside the catalog.</small>
+</form>
+</div>
+<button id="edit-spells" class="settings-gear section-footer-gear" type="button" aria-label="Edit spells" title="Edit spells" aria-pressed="false" aria-controls="spellbook spell-grant-choices spell-columns-setting">⚙</button>
+</section>
+<section class="panel"><h2>Spellcasting Notes</h2><div id="casting-restrictions" hidden></div><div id="casting-notes"></div><div id="casting-reference-entries"></div></section>
+</div>
+<details id="paste" class="panel references"><summary>Text References</summary>
+<form id="manual">
+<label for="pasted">Reference text</label><textarea id="pasted" rows="5" required></textarea>
+<label for="text-source">Source URL (optional)</label><input id="text-source" type="url" placeholder="https://…">
+<button>Add text reference</button>
+</form>
+<p id="text-message" role="status"></p>
+<div id="text-references"></div></details>
+</main>
+</div>
+<aside class="dice-roll" id="dice-window" aria-labelledby="dice-heading" hidden>
+  <div class="dice-roll-header">
+    <h2 id="dice-heading">Dice Roll</h2>
+    <button type="button" id="dice-close" aria-label="Close dice roll window">×</button>
+  </div>
+  <div id="dice-history" role="log" aria-label="Last 10 rolls" tabindex="0"></div>
+  <p id="dice-message" role="status"></p>
+  <div id="dice-damage-actions"></div>
+</aside>
+</body></html>

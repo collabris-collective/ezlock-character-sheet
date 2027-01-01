@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Home · Ezlock the Everweaver’s Character Sheet</title>
+  <meta name="description" content="Open Ezlock’s spellbook to create a D&amp;D character, manage saved sheets, and browse the rules.">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="home-book.css">
+  <script src="page-swipes.js" defer></script><script src="token-palette.js" defer></script><script src="home-book.js" defer></script>
+</head>
+<body class="spellbook-home">
+<main class="book-home">
+  <section id="spellbook" class="home-book" aria-label="Ezlock’s spellbook">
+    <div id="book-contents" class="book-contents">
+      <nav class="tabs book-tabs" aria-label="Spellbook bookmarks">
+        <a href="index.html">Character Sheet</a>
+        <a href="spellcasting.html">Spellcasting</a>
+        <a href="profile.html">Profile</a>
+        <a href="characters.html">Saved Characters</a>
+        <a href="reference.html">Reference</a>
+      </nav>
+      <div class="panel book-page">
+        <div class="book-leaf book-index">
+          <h2 id="book-index-heading" tabindex="-1">Table of Contents</h2>
+          <ol>
+            <li><a href="index.html">Character Sheet</a></li>
+            <li><a href="spellcasting.html">Spellcasting</a></li>
+            <li><a href="profile.html">Character Profile</a></li>
+            <li><a href="characters.html">New/Saved Characters</a></li>
+            <li><a href="reference.html">Rules Reference</a></li>
+          </ol>
+          <div class="book-page-actions">
+            <a class="book-create" href="characters.html?new=1">Create a character</a>
+            <button class="quiet book-close" id="close-book" type="button" hidden>Close book</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="book-cover" class="book-cover" hidden>
+      <div class="book-cover-face">
+        <img class="book-cover-art" src="ezlock-cover.webp" alt="Oxblood leather embossed with a calligraphic E in a spell circle, surrounded by a raven, octopus, fox, and horned almiraj." width="960" height="1280" fetchpriority="high">
+        <div class="book-cover-lettering">
+          <h1>Ezlock<br><span>the Everweaver</span></h1>
+          <button id="open-book" type="button">Open spellbook</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
